@@ -1,7 +1,12 @@
+import Button from '@mui/material/Button'
+import Pagination from '@mui/material/Pagination'
+
 export default function IndexPage() {
 	return (
 		<div>
-			<h1>Index Page</h1>
+			<Button variant='contained'>Hello world</Button>
+
+			<Pagination count={10} variant='outlined' color='primary' />
 		</div>
 	)
 }
