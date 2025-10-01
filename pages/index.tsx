@@ -1,39 +1,35 @@
-import Button from '@mui/material/Button'
-import Pagination from '@mui/material/Pagination'
-import { log } from 'console'
-import { createContext, useContext, useState } from 'react'
-import SampleComponent from '../components/SampleComponent'
+import useAsyncQuery from '../hooks/useAsyncQuery'
+import Card from '@mui/material/Card'
+import CardActions from '@mui/material/CardActions'
+import CardContent from '@mui/material/CardContent'
+import Typography from '@mui/material/Typography'
+import { Button } from '../src/components/ui/button'
 
-export default function IndexPage() {
-	const [name, setName] = useState('Mashiyyat')
-	const [page, setPage] = useState(1)
+type User = {
+	id: string
+	first_name: string
+	last_name: string
+	email: string
+}
 
-	const onPagination = (_: React.ChangeEvent<unknown>, value: number): void | undefined => {
-		setPage(value)
-	}
-
-	const PageContext = createContext('PageContext')
-
-	function getContext() {
-		console.log('Working...')
-	}
+export default function () {
+	const { data: users, loading } = useAsyncQuery<User[]>('https://retoolapi.dev/Lr8I6D/data')
 
 	return (
 		<div>
-			{/*<h1>Current Page {page}</h1>
-
-			<Button variant='contained'>Hello world</Button>
-
-			<Pagination
-				count={1000}
-				variant='outlined'
-				color='primary'
-				page={page}
-				onChange={onPagination}
-			/>
-			<input type='text' value={name} onChange={(e) => setName(e.target.value)} />*/}
-
-			<SampleComponent />
+			{users?.map((user, key) => (
+				<Card sx={{ minWidth: 275 }} key={key} variant='elevation'>
+					<CardContent>
+						<Typography gutterBottom sx={{ color: 'text.secondary', fontSize: 14 }}>
+							{user.first_name} {user.last_name}
+						</Typography>
+						<Typography variant='body2'>{user.email}</Typography>
+					</CardContent>
+					<CardActions>
+						<Button>Learn More</Button>
+					</CardActions>
+				</Card>
+			))}
 		</div>
 	)
 }
